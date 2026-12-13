@@ -1,0 +1,57 @@
+const express = require('express');
+
+const app = express();
+
+app.use(express.json());
+
+// Ruta principal del sistema
+app.get('/', (req, res) => {
+    res.send('Bienvenido al sistema de Registro de Usuarios');
+});
+
+// Consultar lista de usuarios
+app.get('/usuarios', (req, res) => {
+    res.status(200).json({
+        estado: 'exitoso',
+        mensaje: 'Lista de usuarios obtenida correctamente',
+        total: 0,
+        usuarios: []
+    });
+});
+
+// Registrar usuarios con validación
+app.post('/usuarios', (req, res) => {
+    const usuario = req.body;
+
+    if (!usuario.nombre || !usuario.correo) {
+        return res.status(400).json({
+            estado: 'error',
+            mensaje: 'El nombre y el correo son obligatorios'
+        });
+    }
+
+    res.status(201).json({
+        estado: 'exitoso',
+        mensaje: 'Usuario registrado correctamente',
+        usuario: usuario
+    });
+});
+
+// Puerto del servidor
+const PORT = 3000;
+
+app.listen(PORT, () => {
+    console.log(`Servidor funcionando en http://localhost:${PORT}`);
+});
+
+/*
+CAMBIO REALIZADO - TERCER COMMIT:
+
+Se mejoró el endpoint POST /usuarios,
+incorporando validaciones para comprobar
+que el nombre y el correo sean obligatorios.
+
+También se agregó el código HTTP 400
+para indicar datos incorrectos y el código
+HTTP 201 para confirmar el registro exitoso.
+*/

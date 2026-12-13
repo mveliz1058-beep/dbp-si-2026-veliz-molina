@@ -2,7 +2,10 @@
 
 ## Estudiante
 Manuel Andrés Véliz Véliz
-Molina Zambrano Anthony Joel
+
+
+Anthony Joel Molina Zambrano
+
 ## Práctica
 Clase 10 - Mi primer Backend
 
