@@ -12,8 +12,10 @@ app.get('/', (req, res) => {
 
 // Consultar lista de usuarios
 app.get('/usuarios', (req, res) => {
-    res.json({
-        mensaje: 'Lista de usuarios',
+    res.status(200).json({
+        estado: 'exitoso',
+        mensaje: 'Lista de usuarios obtenida correctamente',
+        total: 0,
         usuarios: []
     });
 });
@@ -36,9 +38,10 @@ app.listen(PORT, () => {
 });
 
 /*
-PRIMER CAMBIO:
-Se agregó la estructura inicial del proyecto
-backend utilizando Node.js y Express.
-Se configuró el servidor y se crearon las
-rutas principales para gestionar usuarios.
+SEGUNDO CAMBIO:
+Se mejoró la respuesta del endpoint GET /usuarios.
+Se agregó el estado HTTP 200, un mensaje
+de confirmación y el total de usuarios.
+Esto permite presentar una respuesta más
+organizada al consultar la información.
 */
