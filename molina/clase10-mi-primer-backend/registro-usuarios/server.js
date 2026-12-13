@@ -20,11 +20,20 @@ app.get('/usuarios', (req, res) => {
     });
 });
 
-// Registrar usuarios
+// Registrar usuarios con validaciones
 app.post('/usuarios', (req, res) => {
     const usuario = req.body;
 
-    res.json({
+    // Validar que el nombre y el correo sean obligatorios
+    if (!usuario.nombre || !usuario.correo) {
+        return res.status(400).json({
+            estado: 'error',
+            mensaje: 'El nombre y el correo son obligatorios'
+        });
+    }
+
+    res.status(201).json({
+        estado: 'exitoso',
         mensaje: 'Usuario registrado correctamente',
         usuario: usuario
     });
@@ -38,10 +47,12 @@ app.listen(PORT, () => {
 });
 
 /*
-SEGUNDO CAMBIO:
-Se mejoró la respuesta del endpoint GET /usuarios.
-Se agregó el estado HTTP 200, un mensaje
-de confirmación y el total de usuarios.
-Esto permite presentar una respuesta más
-organizada al consultar la información.
+TERCER CAMBIO:
+Se agregaron validaciones al registro de usuarios
+para comprobar que el nombre y el correo
+sean obligatorios.
+
+Se incorporó el código HTTP 400 para indicar
+datos incorrectos y HTTP 201 para confirmar
+un registro exitoso.
 */
