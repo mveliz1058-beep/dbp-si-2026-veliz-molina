@@ -2,6 +2,7 @@ const express = require('express');
 
 const app = express();
 
+// Configuración para recibir datos JSON
 app.use(express.json());
 
 // Ruta principal del sistema
@@ -35,8 +36,9 @@ app.listen(PORT, () => {
 });
 
 /*
-CODIGO INICIAL:
-Se creó un servidor básico utilizando Node.js
-y Express, con una ruta principal y dos
-endpoints para consultar y registrar usuarios.
+PRIMER CAMBIO:
+Se agregó la estructura inicial del proyecto
+backend utilizando Node.js y Express.
+Se configuró el servidor y se crearon las
+rutas principales para gestionar usuarios.
 */
