@@ -3,8 +3,11 @@
 ## Estudiante
 Manuel Andrés Véliz Véliz
 
+mveliz1058-beep
 
 Anthony Joel Molina Zambrano
+
+amolina0253-ops
 
 ## Práctica
 Clase 10 - Mi primer Backend
