@@ -1,17 +1,47 @@
-{
-  "name": "registro-usuarios",
-  "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "express": "^5.3.0"
-  }
-}
+const express = require('express');
+
+const app = express();
+
+app.use(express.json());
+
+// Ruta principal del sistema
+app.get('/', (req, res) => {
+    res.send('Bienvenido al sistema de Registro de Usuarios');
+});
+
+// Consultar lista de usuarios
+app.get('/usuarios', (req, res) => {
+    res.status(200).json({
+        estado: 'exitoso',
+        mensaje: 'Lista de usuarios obtenida correctamente',
+        total: 0,
+        usuarios: []
+    });
+});
+
+// Registrar usuarios
+app.post('/usuarios', (req, res) => {
+    const usuario = req.body;
+
+    res.status(200).json({
+        mensaje: 'Usuario registrado correctamente',
+        usuario: usuario
+    });
+});
+
+// Puerto del servidor
+const PORT = 3000;
+
+app.listen(PORT, () => {
+    console.log(`Servidor funcionando en http://localhost:${PORT}`);
+});
+
+/*
+CAMBIO REALIZADO - SEGUNDO COMMIT:
+
+Se mejoró el endpoint GET /usuarios,
+incorporando el estado HTTP 200, un mensaje
+de confirmación y el total de usuarios.
+Esto permite presentar respuestas más
+organizadas al consultar la información.
+*/
